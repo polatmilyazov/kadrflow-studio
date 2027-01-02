@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — Russian interface
+
+- Added Russian localization for navigation, forms, notifications and all workspace screens.
+- Language selection persists across reloads; film content and generation prompts remain unchanged.
+- Two language regression tests.
+
 ## 0.2.0 — Film workspace
 
 - Multiple local projects and backward-compatible migration; imports no longer overwrite the active project.

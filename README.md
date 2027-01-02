@@ -1,6 +1,6 @@
-# KadrFlow Studio · v0.2.0
+# KadrFlow Studio · v0.2.1
 
-An offline-first, bilingual (Uzbek / English), open-source workspace for planning AI-assisted films. Organize projects, character references, scenes, video previews, prompt packs, continuity notes, estimates and corrections.
+An offline-first, trilingual (Uzbek / English / Russian), open-source workspace for planning AI-assisted films. Organize projects, character references, scenes, video previews, prompt packs, continuity notes, estimates and corrections.
 
 [Open KadrFlow Studio](https://polatmilyazov.github.io/kadrflow-studio/) · [O‘zbekcha qo‘llanma](README.uz.md)
 

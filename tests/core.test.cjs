@@ -20,3 +20,17 @@ test('issue log and resolution history survive project export/import',()=>{const
 test('per-generation and per-second credit estimates use duration and attempts',()=>{const d=C.demo();Object.assign(d.project,{creditMode:'generation',creditRate:'180',creditAttempts:'2',creditBalance:'2000'});assert.equal(C.estimate(d).total,1080);assert.equal(C.estimate(d).remaining,920);Object.assign(d.project,{creditMode:'second',creditRate:'4'});assert.equal(C.estimate(d).total,360);assert.equal(C.estimate(d).rows[0].credits,120);d.project.creditBalance='';assert.equal(C.estimate(d).remaining,null)});
 test('model selection and explicit prompt profiles preserve exact dialogue',()=>{const d=C.demo();for(const [name,profile] of [['Seedance 2.5','seedance'],['Kling','kling'],['Happy Wan','happywan'],['Other','generic']]){d.project.model=name;assert.equal(C.profileFor(d.project),profile);assert.match(C.prompt(d,d.scenes[1]),new RegExp('MODEL PROMPT PROFILE: '+profile.toUpperCase()));assert.match(C.prompt(d,d.scenes[1]),/Belgeler yanında mı\?/)}d.project.promptProfile='kling';assert.equal(C.profileFor(d.project),'kling')});
 test('pending dialog warns instead of treating it as a silent scene',()=>{const d=C.demo(),s=d.scenes[0];s.dialogueState='pending';assert.match(C.prompt(d,s),/APPROVED DIALOGUE PENDING/);assert.ok(C.checks(d,s).some(x=>x.code==='dialogue'&&!x.ok));s.dialogueState='none';assert.match(C.prompt(d,s),/No spoken dialogue/);assert.ok(!C.checks(d,s).some(x=>x.code==='dialogue'));});
+test('Russian interface translates every existing UI key, including dynamic messages',()=>{
+ const source=html.slice(html.indexOf('const translations='),html.indexOf('const $=id=>'));
+ const ctx=vm.createContext({localStorage:{getItem:()=> 'ru'}});
+ const result=vm.runInContext(source+'\n({translations,russian,lang,locale:locale(),labels:Object.keys(translations).map(k=>[k,t(k)])})',ctx);
+ assert.equal(result.lang,'ru');assert.equal(result.locale,'ru-RU');
+ for(const [key,label] of result.labels){assert.ok(result.russian[key]||result.translations[key][2], 'Missing Russian: '+key);assert.ok(/[А-Яа-яЁё]/.test(label)||['fps'].includes(key), 'Not Russian: '+key)}
+ assert.match(html,/<option value="ru">RU<\/option>/);
+});
+test('language selection restores Uzbek, English and Russian and defaults safely',()=>{
+ const source=html.slice(html.indexOf('const translations='),html.indexOf('const $=id=>'));
+ for(const [saved,code,expected] of [['uz','uz','Sahnalar'],['en','en','Scenes'],['ru','ru','Сцены'],['unknown','uz','Sahnalar'],[null,'uz','Sahnalar']]){
+  const r=vm.runInNewContext(source+'\n({lang,label:t("scenes")})',{localStorage:{getItem:()=>saved}});assert.equal(r.lang,code);assert.equal(r.label,expected);
+ }
+});

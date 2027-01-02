@@ -1,6 +1,6 @@
-# KadrFlow Studio · v0.2.0
+# KadrFlow Studio · v0.2.1
 
-AI kino va reklama roliklari uchun ochiq kodli, o‘zbekcha va inglizcha rejalashtirish dasturi.
+AI kino va reklama roliklari uchun ochiq kodli, o‘zbekcha, inglizcha va ruscha rejalashtirish dasturi.
 
 [Dasturni ochish](https://polatmilyazov.github.io/kadrflow-studio/)
 
