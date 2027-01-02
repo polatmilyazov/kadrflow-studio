@@ -1,26 +1,23 @@
-# KadrFlow Studio — AI kino loyihalari uchun
+# KadrFlow Studio · v0.2.0
 
-KadrFlow — AI yordamida kino va reklama roliklari yaratadigan ijodkorlar uchun ochiq kodli rejalashtirish dasturi. U qahramon referenslari, kadrlar uzviyligi, dialoglar va generatsiya promptlarini bitta loyihada birlashtiradi.
+AI kino va reklama roliklari uchun ochiq kodli, o‘zbekcha va inglizcha rejalashtirish dasturi.
 
-## Ishga tushirish
+[Dasturni ochish](https://polatmilyazov.github.io/kadrflow-studio/)
 
-- ZIP faylni oching.
-- `index.html` faylini Chrome, Safari yoki boshqa zamonaviy brauzerda oching.
-- Dastur o‘zbekcha va inglizcha interfeysga ega. Ustki o‘ng tomondagi UZ/EN tanlovini ishlating.
+## Ish tartibi
 
-## Qanday ishlatiladi?
+1. **Loyihalar** — bir nechta film yarating, JSON import qiling va ular orasida almashing. Import eski loyihani almashtirmaydi. Eski v0.1 loyiha bir xil brauzer va sayt manzilida yangi versiyaga ko‘chiriladi; eski saqlash kaliti o‘chirilmaydi.
+2. **Loyiha sozlamalari** — film nomi, sifat, format, FPS, til, audio va vizual qoidalarni, Seedance, Kling, HappyWan yoki umumiy prompt rejimini belgilang.
+3. **Qahramonlar** — har bir qahramon uchun referens belgisi, yuz, kiyim, ovoz va rekvizit qoidalarini yozing.
+4. **Referens va video** — har qahramonga 5 tagacha rasm (har biri 15 MB gacha), har sahnaga 1 ta video (300 MB gacha) biriktiring. Yangi fayllar avvalgi biriktirmalar o‘rniga saqlanadi. Brauzer xotirasi va video formatiga bog‘liq. Asl fayllarni saqlang.
+5. **Sahnalar** — davomiylik, lokatsiya, harakat, kamera, dialog, boshlanish va yakun holatlarini belgilang. Dialog matni tayyormi, kutilmoqdami yoki dialog yo‘qligini tanlang.
+6. **Uzviylik nazorati** — to‘ldirilmagan maydonlar va qo‘shni sahnalar holati matnlarini tekshiring. Bu avtomatik video tahlili emas, tekshiruvdan o‘tgan sahna avtomatik ravishda tayyor video bo‘lmaydi.
+7. **Kredit hisoblash** — platformadan olingan tarifni generatsiya yoki soniya bo‘yicha qo‘lda kiriting. Urinishlar soni va balansga qarab xarajat taxminini ko‘ring.
+8. **Xatolar tarixi** — sahnaga bog‘liq muammo, tuzatish, yopish va qayta ochish tarixini qayd eting.
+9. **Eksport JSON** — har bir loyiha zaxirasi; **Promptlar to‘plami** — barcha sahnalar promptlari. JSON media fayllarni o‘z ichiga olmaydi.
 
-1. **Loyiha sozlamalari** — film nomi, 16:9 yoki 9:16, FPS, sifat, model, rang va audio qoidalarini yozing.
-2. **Qahramonlar** — har bir qahramon uchun @image_1 kabi referens belgisi, yuz, kiyim, ovoz va uzviylik qoidasini belgilang. Referens suratlarini video platformasiga alohida yuklang.
-3. **Sahnalar** — davomiylik, lokatsiya, harakat, kamera, dialog, boshlanish va yakun holatlarini kiriting. Qahramonlarni tanlang.
-4. **Uzviylik nazorati** — to‘ldirilmagan maydonlarni va avvalgi sahna yakuni bilan keyingi sahna boshlanish matnini tekshiring.
-5. Generatsiya promptini nusxalab, Seedance, Kling, HappyWan yoki boshqa video platformasida foydalaning. Modelning mavjud rejimlari va referens sintaksisiga moslang.
-6. **Eksport JSON** bilan loyiha zaxirasini, **Promptlar to‘plami** bilan barcha promptlarni yuklab oling.
+## Muhim
 
-Dastur video yaratmaydi va AI platformalarning kreditlarini ishlatmaydi. U prompt tuzadi; yuz, dialog, fizika va kadrlarning real natijasini platformada tekshirish kerak. Ma’lumotlar faqat brauzeringizda saqlanadi. Brauzer ma’lumotlari o‘chirilsa loyiha yo‘qolishi mumkin, shuning uchun JSON zaxira oling.
+Dastur video yaratmaydi, AI platformaga avtomatik ulanmaydi va kredit yechmaydi. Model rejimlari prompt yozishga yordam beradi, lekin modelning amaldagi cheklovlari va referens sintaksisini generatsiya platformasida tekshiring. Rasm/video platformasiga referenslarni alohida yuklang. Brauzerdagi ma’lumotlar faqat shu qurilma, profil va sayt manzilida saqlanadi; sayt ma’lumotlari tozalansa yo‘qolishi mumkin. Har bir filmni JSON sifatida eksport qiling va media asl nusxalarini alohida saqlang.
 
-## GitHub uchun keyingi qadam
-
-KadrFlow Studio v0.1.0 — ishlaydigan MVP uchun dastlabki kod. Loyiha MIT litsenziyasi asosida ochiq kodli repository sifatida tarqatiladi. Haqiqiy foydalanuvchilarda sinash, kamchiliklarni tuzatish va muntazam rivojlantirish rejalashtirilgan.
-
-Bu OpenAI Codex for Open Source dasturiga avtomatik qabul qilinishni anglatmaydi. Arizada faqat loyihaning haqiqiy holati va foydalanish ko‘rsatkichlarini keltirish lozim.
+MIT litsenziyasi. Bu Codex for Open Source yoki boshqa dasturga avtomatik qabul qilinishni anglatmaydi.
